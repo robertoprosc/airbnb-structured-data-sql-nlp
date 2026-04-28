@@ -1,0 +1,21 @@
+Continua con le indicazioni date nell' altro file
+
+---
+aggiungere latitude e longitude all'interno della tabella location per referenziarlo
+magari con il geojson (capire come importarlo).
+
+---
+capire il fatto dell'oggetto PAROLA che ha referenziato scaringi, per la parte non strutturata
+e quindi rappresentazione del testo su DB (parte finale)??
+
+PRELEVARE I DATI DA LISTING e non dal file apartment (vedere come adattarlo per la progettazione fisica)
+
+-----
+20/05/2023
+abbiamo fatto progettazione concettuale e fare lo schema di nuovo e poi continuare con
+la progettazione logica e fisica.
+
+
+https://www.linkedin.com/pulse/airbnb-listings-analysis-sql-joseph-chidiebube-jacobs
+esempi di query da utilizzare e aggiungere
+

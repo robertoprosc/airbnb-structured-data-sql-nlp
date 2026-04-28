@@ -1,0 +1,34 @@
+CREATE TABLE REVIEWS_3 (
+id BIGINT,
+listing_id BIGINT,
+tempo VARCHAR(20),
+reviewer_id INT,
+reviewer_name VARCHAR(100),
+commento VARCHAR(100000)
+);
+
+CREATE OR REPLACE VIEW review_text AS
+SELECT commento 
+from REVIEWS_3;
+
+select * from review_text;
+
+
+SELECT * from ts_stat('SELECT  to_tsvector(commento) FROM  review_text')
+ORDER BY nentry DESC, ndoc DESC, word
+LIMI
+
+COPY reviews_3(id,listing_id,tempo,reviewer_id,reviewer_name,commento)
+FROM 'C:\Users\Roberto Proscia\Desktop\CORSO DATA SCIENCE\I SEMESTRE-I ANNO\DATI STRUTTURATI\PROGETTO\AIRBNB\reviews.csv'
+DELIMITER ','
+CSV HEADER;
+
+SELECT  to_tsvector(commento) FROM  REVIEWS_3;
+
+--in order to use ts_stat convert text to ts_vector
+SELECT * from ts_stat('SELECT  to_tsvector(commento) FROM  REVIEWS_3')
+ORDER BY nentry DESC, ndoc DESC, word
+LIMIT 10;
+
+
+#sono tutte query utilizzate in passato

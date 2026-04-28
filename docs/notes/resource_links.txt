@@ -1,0 +1,29 @@
+ALL EXAMPLES OF USE POSTGRESQL
+---------
+
+https://github.com/ptyadana/SQL-Data-Analysis-and-Visualization-Projects
+
+---------
+SINGAPORE AIRBNB CASE STUDY QUERIES (DA USARE CON IL DATASET INIZIALMENTE SCELTO)
+
+https://github.com/yurijeon-g/Singapore-Airbnb-Data-Analysis-SQL
+
+----
+AIRBNB DATA DICTIONARY
+https://docs.google.com/spreadsheets/d/1iWCNJcSutYqpULSQHlNyGInUvHg2BoUGoNRIGa6Szc4/edit#gid=1322284596
+
+------
+ANALYSE INSIDEAIRBNB WITH POSTGRES
+https://github.com/kisschr/analyse-insideairbnb-with-postgres
+
+VISUALIZE DOCKER-HUB with files inside them
+
+
+---------
+AIRBNB PROJECT USING POSTGRE and AWS
+https://github.com/John-Progr/AWS_Database_Project1
+
+
+-------
+GEOJSON to .sql (GEOJSON TO POSTGIS)
+https://buntinglabs.com/flows/importing-geojson-files-into-postgis

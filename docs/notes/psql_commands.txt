@@ -1,0 +1,15 @@
+SELECT VERSION()
+\l  --all db
+\c db_name access db
+\dt list all tables
+
+\r
+\encoding UTF8
+
+SELECT * FROM apartment;
+
+PROBLEMA DI CODIFICA RISOLTO CON : SET PGCLIENTENCODING=UTF8 da cmd non powershell (encoding differente)
+
+IMPORT FROM FILE 
+psql -d airbnb -f DDL.sql
+

@@ -1,0 +1,860 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage{ifxetex,ifluatex}
+\usepackage[colorlinks = true,
+            linkcolor = blue,
+            urlcolor  = blue,
+            citecolor = blue,
+            anchorcolor = blue]{hyperref}
+
+\usepackage{listings}
+
+\usepackage{graphicx}
+\usepackage{subfig}
+
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \usepackage{amsmath}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+\urlstyle{same} % disable monospaced font for URLs
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.77,0.63,0.00}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifluatex
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+
+\author{}
+\date{\vspace{-2.5em}}
+
+\newcommand{\MYhref}[3][blue]{\href{#2}{\color{#1}{#3}}}%
+
+
+\begin{document}
+
+\null
+\vfill
+\begin{center}
+
+\includegraphics{uniba.png}
+
+\end{center}
+
+\begin{center}
+
+Laurea magistrale in DATA SCIENCE
+
+Insegnamento: DAMA-GESTIONE DEI DATI SRUTTURATI
+
+AIRBNB DATASET
+
+Autore: ROBERTO PROSCIA
+
+Matricola: 745809
+
+\end{center}
+\vfill
+
+\newpage
+
+\renewcommand{\contentsname}{INDICE}
+
+\tableofcontents
+
+
+
+\null
+\vfill
+\newpage
+\section{Introduzione}
+
+Airbnb è un portale online statunitense che mette in contatto persone in cerca di un alloggio o di una camera per brevi periodi, con persone che dispongono di uno spazio extra da affittare, generalmente privati. Il sito fu aperto nell'ottobre del 2007 da Brian Chesky, Joe Gebbia e Nathan Blecharczyk.
+
+PostgreSQL, chiamato anche Postgres, è un sistema di database relazionale a oggetti (ORDBMS), open source e gratuito. Sviluppato da Michael Stonebraker nel 1986, è l'evoluzione del prototipo di ricerca POSTGRES DBMS.
+
+Le principali caratteristiche di Postgres sono affidabilità, integrità dei dati, funzionalità ed estensibilità, oltre alla propria community open source che gestisce, aggiorna e sviluppa soluzioni performanti e innovative, e in questo progetto utilizzeremo appunto questa tecnologia per analizzare i dati collezionati da  \textbf{Airbnb public data sources}.
+
+\section{Analisi dei Requisiti}
+
+\subsection{Riformulazione del problema}
+
+Si consderi la gestione delle prenotazioni e di sistemazioni di camere e alloggi per il sito Airbnb.
+
+Inside Airbnb ha raccolto dati su annunci, host e recensioni.Useremo questi dati come esempio per vedere come possiamo modellare e importare i dati in PostgreSQL.
+Per completare questo task utilizzeremo il linguaggio di query \textbf{SQL}.
+
+Il dataset-schema utilizzato proviene direttamente dal sito \href{http://insideairbnb.com/get-the-data/}{Inside-Air-bnb} e per esigenze di struttura è stato prelevato  dal sito \href{https://github.com/Ankit-Peshin/airbnb/tree/master/data}{GitHub} nel quale è presente un dataset avente una struttura risalente al 2019 nel quale sono presenti i dati relativi a diverse citta e quartieri,contenenti informazioni
+dettagliate relative agli annunci per un periodo di tempo di 12 mesi.
+
+Quando un \textbf{Host} desidera aggiungere una \textbf{listing},presenta al sistema una serie di informazioni utili come indirizzo( con latitudine e longitudine), una o piu  \textbf{amenities},e una o piu foto.
+
+Inoltre un \textbf{utente} che decide di prenotare una sistemazione per un determinato periodo di tempo puo valutare la casa  lasciando una \textbf{reviews} testuale e una stella da 1-5.
+
+L' alloggio esposto dall' \textbf{Host} inoltre si trova all' interno di un \textbf{Neighbourhood} utile per analizzare le zone piu popolate o dare una stima di prezzo in base alla zona.
+
+
+Per quanto riguarda le informazioni da trattare, un \textbf{Host} è caratterizzato da un codice univoco , nome, location, una descrizione dettagliata della persona,il tempo di risposta
+il tasso di risposta a eventuali dubbi di un utente,url dell' immagine del profilo e se ha verificato o meno il profilo attraverso la procedura guidata.
+
+Un \textbf{Apartment} contiene diverse info tra cui  un nome,prezzo, un prezzo settimanale, una tassa di pulizia, il tipo di proprietà, numero di camere e bagni e la sua disponibilita per i 365 giorni,
+sono contenute altre info che per il progetto in questione mi sono sembrate irrilevanti.
+
+Inoltre ogni \textbf{Apartment} contiene una serie di \textbf{Amenity} (comodità) messe a disposizione degli utenti che intendono prenotare l'alloggio che possono includere per esempio : cucina,WI-FI, aria climaitzzata ecc...
+
+Quanto un utente lascia una \textbf{Reviews} essa è caratterizzata da un id,commento data relativa e rating al momento del rilascio della recensione.
+
+
+Per quanto riguarda le operazioni che il sistema deve mettere a disposizione, si considerano:
+
+\begin{itemize}
+\item{1 - Inserimento di un Host}
+\item{2 - Inserimento di un Apartment}
+\item{3 - Inserimento di una recensione riguardante un alloggio}
+\item{4 - Visualizza le amenities piu popolari in a specifica citta}
+\item{5 - Visualizza gli Apartments che si trovano all'interno di un certo range di prezzo}
+\item{6 - Questa operazione restituirà un elenco di appartamenti che dispongono dell' amenity specificata. }
+\item{7 - Questa operazione restituirà un elenco di appartamenti che si trovano nel quartiere specificato.}
+\item{8 - Questa operazione restituirà un elenco di appartamenti che sono stati recensiti dall'utente specificato}
+\item{9 - Visualizza le amenities piu popolari in a specifica citta}
+\item{10 - restituirà un elenco di città, insieme ai prezzi degli appartamenti più alti e più bassi in quelle città.}
+\item{11 - calcola il prezzo medio giornaliero degli appartamenti per ogni tipo di proprietà}
+\item{12 - elenca i migliori host in base al numero di annunci che hanno.}
+\item{13 - Scopri le amenities più comuni forniti dagli appartamenti. }
+\item{14 -  Calcola i punteggi medi delle recensioni per gli appartamenti in ogni stato.}
+\item{15 - Identifica gli host che sono superhost e hanno una valutazione media delle recensioni elevata.}
+\item{16 - calcoliamo la percentuale di utenti unici (ID\_user) che hanno effettuato prenotazioni in ogni stato.}
+\item{17 - Calcola la lunghezza media dei commenti delle recensioni per ogni tipo di struttura}
+\item{18 -Trova il numero medio di prenotazioni al mese per ciascun host}
+\item{19 - Determina i mesi con il maggior numero di prenotazioni.}
+\item{20 - Recupera la metratura media degli appartamenti per tipologia di immobile.}
+\item{21- Recupera gli appartamenti con il maggior numero di servizi}
+\item{22 - Recupera gli appartamenti con appartamenti senza reviews }
+\item{23 - Recupera gli host che hanno appartamenti in più stati}
+
+\end{itemize}
+
+\subsection{Raggruppamento frasi relative a categorie,vincoli e operazioni}
+
+\textbf{Dati sull' Apartment}
+Una \textbf{Apartment} contiene diverse info tra cui  un nome,prezzo, un prezzo settimanale, una tassa di pulizia, il tipo di proprietà, numero di camere e bagni e la sua disponibilita per i 365 giorni,
+sono contenute altre info che per il progetto in questione mi sono sembrate irrilevanti.
+
+\textbf{Dati sull'Amenities}
+Inoltre ogni \textbf{Apartment} contiene una serie di \textbf{Amenity} (comodità) messe a disposizione degli utenti che intendono prenotare l'alloggio che possono includere per esempio : cucina,WI-FI, aria climaitzzata ecc...
+
+\textbf{Dati sull'Host}
+Per quanto riguarda le informazioni da trattare, un \textbf{Host} è caratterizzato da un codice univoco , nome, location, una descrizione dettagliata della persona,il tempo di risposta
+il tasso di risposta a eventuali dubbi di un utente,url dell' immagine del profilo e se ha verificato o meno il profilo attraverso la procedura guidata.
+
+\textbf{Dati sulla Reviews}
+Quanto un utente lascia una \textbf{Reviews} essa è caratterizzata da un id,commento ,data relativa  e rating al momento del rilascio della recensione.
+
+
+\subsection{Glossario}
+
+\textbf{Host} : utente responsabile dell' inserimento/modifica/cancellazione di un annuncio sulla piattaforma
+
+\textbf{User} : utente generale del sistema
+
+\textbf{Apartment} : oggetto fondamentale a cui fa riferimento l'annuncio 
+
+\textbf{Image} : contiene gli url relativi alle immagini dell' annuncio
+
+\textbf{Amenity} : insieme delle comodità presenti all' interno dell' annuncio e disponibili all' utente utilizzatore
+
+\textbf{Neighborhood} : vicinato comprendente tutti gli annunci in un determinato quartiere
+
+\textbf{Reviews} : recensione rilasciata da parte di un utente che ha usufruito dell' alloggio
+
+\textbf{TextVector} : tabella contenente la rappresentazione vettoriale del testo relaivo alla Review
+
+\textbf{Location} : corrispondente posizione dell' appartamento relativo all' annuncio
+
+\textbf{Verifications} : insieme delle verifiche che puo avere un Host per garanzia
+
+\newpage
+\subsection{Classi e Associazioni}
+\subsubsection{Classi}
+
+\textbf{Host}
+
+\textbf{Apartment} 
+
+\textbf{Amenity}
+
+\textbf{User} 
+
+\textbf{Review}
+
+\textbf{Location}
+
+
+
+\subsubsection{Associazioni}
+
+Host ->posta ->Apartment
+
+Amenities ->appartiene ->Apartment
+
+Utente ->scrive->Review
+
+Listing -> comprende ->Review
+
+Listing -> si trova -> Posizione
+
+
+
+
+\subsection{Schema di settore}
+
+\includegraphics{sector-schema_2.PNG}
+
+
+\subsection{Specifica formale delle operazioni }
+
+
+\textbf{Operazione} : InsertHost,1\\
+\textbf{Scopo}: Aggiunta di un record relativo ad un Host all'interno della tabella Host \\
+\textbf{Argomenti}:  id\_host, host\_url,host\_since,host\_about,host\_response\_time, Host\_response\_rate,host\_is\_superthost,host\_picture\_url,host\_listings\_count,host\_verifications,host\_identity\_verified \\
+\textbf{Risultato}: \\
+\textbf{Usa}: Host \\
+\textbf{Modifica}: Host \\
+
+
+
+\textbf{Operazione} : InsertAparment,2\\
+\textbf{Scopo}: Aggiunta di un record relativo ad un Apartmentt all'interno della tabella Apartment \\
+\textbf{Argomenti}:  \\
+\textbf{Risultato}: \\
+\textbf{Usa}: Apartmentt \\
+\textbf{Modifica}: Apartmentt \\
+
+\textbf{Operazione} :InsertReview,3\\
+\textbf{Scopo}: Aggiunta di un record relativo ad una Review all'interno della tabella Review \\
+\textbf{Argomenti}:  id\_review, id\_user, id\_apartment, comments, data\_review \\
+\textbf{Risultato}: \\
+\textbf{Usa}: Review \\
+\textbf{Modifica}: Review \\
+
+
+\textbf{Operazione} : getMostPopularAmenitiesInCity,4\\
+\textbf{Scopo}: Visualizza le amenities piu popolari in a specifica citta \\
+\textbf{Argomenti}: CityName  \\
+\textbf{Risultato}:AmenityName, Count \\
+\textbf{Usa}:  Amenities \\
+\textbf{Modifica}:  \\
+
+\textbf{Operazione} : getApartmentsWithPriceRange,5\\
+\textbf{Scopo}: Visualizza gli Apartments che si trovano all'interno di un certo range di prezzo \\
+\textbf{Argomenti}: MinPrice, MaxPrice  \\
+\textbf{Risultato}:ApartmentId, Price \\
+\textbf{Usa}:  Apartment \\
+\textbf{Modifica}:  \\
+
+\textbf{Operazione} : getApartmentsWithSpecificAmenity,6\\
+\textbf{Scopo}: Questa operazione restituirà un elenco di appartamenti che dispongono dell' amenity specificata.  \\
+\textbf{Argomenti}: AmenityName \\
+\textbf{Risultato}: A list of apartments \\
+\textbf{Usa}: Apartment,Amenity  \\
+\textbf{Modifica}:  \\
+
+\textbf{Operazione} : getApartmentsNeighborhood,7\\
+\textbf{Scopo}: Questa operazione restituirà un elenco di appartamenti che si trovano nel quartiere specificato.  \\
+\textbf{Argomenti}: NeighborhoodName \\
+\textbf{Risultato}: A list of apartments \\
+\textbf{Usa}: Apartment,Location  \\
+\textbf{Modifica}:  \\
+
+\textbf{Operazione} : getApartmentsReviewed,8\\
+\textbf{Scopo}: Questa operazione restituirà un elenco di appartamenti che sono stati recensiti dall'utente specificato  \\
+\textbf{Argomenti}: UserId \\
+\textbf{Risultato}: A list of apartments \\
+\textbf{Usa}: Apartment,Review   \\
+\textbf{Modifica}:  \\
+
+\textbf{Operazione} : getPopularAmenitiesInCity,9\\
+\textbf{Scopo}: Visualizza le amenities piu popolari in a specifica citta   \\
+\textbf{Argomenti}: CityName \\
+\textbf{Risultato}: StateCode,Amenity,count \\
+\textbf{Usa}: Apartment,Amenities,Location   \\
+\textbf{Modifica}:  \\
+
+
+
+
+\textbf{Operazione} getMaxMinPricesCities,10 :\\
+\textbf{Scopo}: Questa operazione restituirà un elenco di città, insieme ai prezzi degli appartamenti più alti e più bassi in quelle città. \\
+\textbf{Argomenti}: None \\
+\textbf{Risultato}: CityName,LowestPrice,HighestPrice \\
+\textbf{Usa}: Apartment,Location \\
+\textbf{Modifica}:  \\
+
+
+\textbf{Operazione} : getAverageDailyPriceForEachPropertyType,11\\
+\textbf{Scopo}: Questa query calcola il prezzo medio giornaliero degli appartamenti per ogni tipo di proprietà \\
+\textbf{Argomenti}: None  \\
+\textbf{Risultato}: PropertyType,AveragePrice \\
+\textbf{Usa}: Apartment  \\
+\textbf{Modifica}:  \\
+
+\textbf{Operazione} : getTopHostsByNumberOfListings,12\\
+\textbf{Scopo}:  Questa query elenca i migliori host in base al numero di annunci che hanno. \\
+\textbf{Argomenti}: None \\
+\textbf{Risultato}: HostUrl,HostListingsCount  \\
+\textbf{Usa}:  Host \\
+\textbf{Modifica}:  \\
+
+\textbf{Operazione} :getMostPopularAmenities,13\\
+\textbf{Scopo}: Scopri le amenities più comuni forniti dagli appartamenti. \\
+\textbf{Argomenti}: None \\
+\textbf{Risultato}: AmenityName,Count\\
+\textbf{Usa}:  Amenities,ApartmentAmenities \\
+\textbf{Modifica}:  \\
+
+\textbf{Operazione} :getAverageReviewScoresStates,14\\
+\textbf{Scopo}: Calcola i punteggi medi delle recensioni per gli appartamenti in ogni stato. \\
+\textbf{Argomenti}: None \\
+\textbf{Risultato}: StateCode,AverageRating \\
+\textbf{Usa}: Location,Apartment,Review \\
+\textbf{Modifica}:  \\
+
+\textbf{Operazione} :getSuperHostHighAverageRating,15\\
+\textbf{Scopo}: Identifica gli host che sono superhost e hanno una valutazione media delle recensioni elevata. \\
+\textbf{Argomenti}: None  \\
+\textbf{Risultato}: HostUrl,HostIsSuperhost,AverageRating \\
+\textbf{Usa}:  Host,Apartment,Review \\
+\textbf{Modifica}:  \\
+
+
+\textbf{Operazione} :getPercentageUserEachState,16\\
+\textbf{Scopo}:  In questa query, calcoliamo la percentuale di utenti unici (ID\_user) che hanno effettuato prenotazioni in ogni stato. \\
+\textbf{Argomenti}:  None \\
+\textbf{Risultato}: StateCode,BookingPercentage \\
+\textbf{Usa}: Location,Apartment,Review \\
+\textbf{Modifica}:  \\
+
+\textbf{Operazione} :getAverageReviewLengthProperty,17\\
+\textbf{Scopo}: Calcola la lunghezza media dei commenti delle recensioni per ogni tipo di struttura. \\
+\textbf{Argomenti}: None \\
+\textbf{Risultato}: PropertyType,AverageReviewLength \\
+\textbf{Usa}: Review,Apartment \\
+\textbf{Modifica}:  \\
+
+
+\textbf{Operazione} : getAverageBookingsEachHost,18\\
+\textbf{Scopo}: Trova il numero medio di prenotazioni al mese per ciascun host  \\
+\textbf{Argomenti}: None \\
+\textbf{Risultato}: User\_name,booking\_month,avg\_booking\_per\_month \\
+\textbf{Usa}: User,Host,Apartment,Review \\
+\textbf{Modifica}:  \\
+
+\textbf{Operazione} getBusiestMonthsBookings,19:\\
+\textbf{Scopo}: Determina i mesi con il maggior numero di prenotazioni. \\
+\textbf{Argomenti}: None  \\
+\textbf{Risultato}:Month,BookingCount \\
+\textbf{Usa}: Review  \\
+\textbf{Modifica}:  \\
+
+\textbf{Operazione} :getAverageSquareFootage, 20: \\
+\textbf{Scopo}: Recupera la metratura media degli appartamenti per tipologia di immobile.  \\
+\textbf{Argomenti}: None \\
+\textbf{Risultato}: Property\_type,avg\_square\_feet\\
+\textbf{Usa}: Apartment \\
+\textbf{Modifica}:  \\
+
+\textbf{Operazione} : getApartmentsHighestAmenities,21 \\
+\textbf{Scopo}: Recupera gli appartamenti con il maggior numero di servizi \\
+\textbf{Argomenti}:  None\\
+\textbf{Risultato}: ID\_apartment,apartment\_name,num\_amenities \\
+\textbf{Usa}:  Apartment,ApartmentAmenities\\
+\textbf{Modifica}:  \\
+
+\textbf{Operazione} : getHostsWithNoReviews,22 \\
+\textbf{Scopo}: Recupera gli host con appartamenti senza reviews \\
+\textbf{Argomenti}:  None\\
+\textbf{Risultato}: ID\_apartment,apartment\_name,num\_amenities \\
+\textbf{Usa}:  Apartment,ApartmentAmenities\\
+\textbf{Modifica}:  \\
+
+
+\textbf{Operazione} : getHostApartmentsMultipleStates,23 \\
+\textbf{Scopo}: Recupera gli host che hanno appartamenti in più stati \\
+\textbf{Argomenti}:  None\\
+\textbf{Risultato}: User\_name,num\_states \\
+\textbf{Usa}: User,Apartment,Location\\
+\textbf{Modifica}:  \\
+
+
+
+
+
+\section{PROGETTAZIONE CONCETTUALE}
+
+\subsection{Schema concettuale}
+
+\includegraphics{conceptual model.PNG}
+
+
+\subsection{Specifica delle proprietà delle classi}
+
+\textbf{Host}
+
+\begin{itemize}
+\item{Id\_host}: codice identificativo dell' host \textbf{(INT)}
+\item{Host\_url} : url-hyperlink relativo all' host \textbf{(VARCHAR(255))}
+\item{Host\_since} : data di prima iscrizione dell' host \textbf{(VARCHAR(255))}
+\item{Host\_about} : descrizione dell' host \textbf{(TEXT)}
+\item{Host\_response\_time} : tempo di risposta dell'host \textbf{(VARCHAR(255))}
+\item{Host\_response\_rate} : tasso di risposta dell' host \textbf{( VARCHAR(255))}
+\item{Host\_is\_superhost} : indica se è un superhost o meno \textbf{(CHAR(1))}
+\item{Host\_listings\_count} : numero di listings pubblicati dall host \textbf{(FLOAT)}
+\item{Host\_identity\_verified} : indica se è un Host che ha ricevuto la verification o meno \textbf{(CHAR(1))}
+
+\end{itemize}
+
+\textbf{Verifications}
+
+\begin{itemize}
+\item{ID\_verifications} : identificativo della verifica ricevuta da parte del sito \textbf{(SERIAL)}
+\item{Verification\_name} : nome della verifica \textbf{(VARCHAR(255))}
+\end{itemize}
+
+
+\textbf{HostVerifications}
+
+\begin{itemize}
+\item{ID\_host} : identificativo dell host \textbf{(INT)}
+\item{ID\_verification} : identificativo della verifica ricevuta da parte del sito \textbf{(SERIAL)}
+\end{itemize}
+
+
+
+\textbf{Apartment} 
+
+\begin{itemize}
+
+\item{ID\_apartment} : id relativo all'annuncio \textbf{(INT)}
+\item{apartment\_name} : nome dell' appartamento relativo all' annuncio \textbf{(VARCHAR(255))}
+\item{description} : descrizione dell' annuncio \textbf{(TEXT)}
+\item{property\_type} : tipo di proprietà \textbf{(VARCHAR(255))}
+\item{accomodities} : insieme delle comodità presenti all'interno dell' appartamento \textbf{(VARCHAR(255))}
+\item{bathroom} : numeri di bagni \textbf{(FLOAT)}
+\item{bedroom} : numero di camere da letto \textbf{(FLOAT)}
+\item{beds} : numero di letti \textbf{(FLOAT)}
+\item{square\_feet} : metri quadrati relativi all' appartamento \textbf{(FLOAT)}
+
+\end{itemize}
+
+
+\textbf{Amenities}
+
+\begin{itemize}
+\item{ID\_amenity} : identificativo relativo all' amenity \textbf{(INT)}
+\item{amenity\_name} : nome dell' amenity  \textbf{(VARCHAR(255))}
+\end{itemize}
+
+\textbf{apartmentAmenities }
+
+\begin{itemize}
+\item{ID\_apartment} : id relativo all' appartamento \textbf{(INT)}
+\item{ID\_amenity} : id relativo all' amenity \textbf{(INT)}
+\end{itemize}
+
+
+\textbf{TextVector }
+
+\begin{itemize}
+\item{ID\_review} : id relativo alla Review \textbf{(INT)}
+\item{Json\_embed} : json contenente le info relativa alla review e all'embedding del commento stesso \textbf{(INT)}
+\end{itemize}
+
+
+
+\textbf{Reviews}
+\begin{itemize}
+
+\item{ID\_review} : id relativo alla review \textbf{(INT)}
+\item{ID\_user} : id relativo all' User \textbf{(INT)}
+\item{comments} : commento relativo alla recensione \textbf{(TEXT)}
+\item{Date\_review}: data di recensione dell'appartamento \textbf{(DATE)}
+\item{rating}: valutazione della recensione espresso in decimale con un range (1,5) \textbf{(FLOAT)}
+
+\end{itemize}
+
+
+\textbf{User}
+\begin{itemize}
+
+\item{ID\_user} : id relativo all' user \textbf{(INT)}
+\item{User\_name} : nome dell' utente \textbf{(VARCHAR(255))}
+\item{ID\_image} : id relativo all'immagine che punta alla tabella Image \textbf{(INT)}
+
+\end{itemize}
+
+
+\textbf{Image}
+\begin{itemize}
+
+\item{ID\_image} : id relativo all' immagine \textbf{(SERIAL)}
+\item{url\_image} : url-hyperlink relativo all' immagine  \textbf{(VARCHAR(255))}
+
+\end{itemize}
+
+
+
+\textbf{Location}
+
+\begin{itemize}
+
+\item{ID\_location} :  id relativo alla location \textbf{(SERIAL)}
+\item{Street\_name} : nome della via iin cui si trova l'appartamento \textbf{(VARCHAR(255))}
+\item{Neighbourhood\_name}: nome del vicinato iin cui si trova l'appartamento \textbf{(VARCHAR(255))}
+\item{City\_name}: nome della città \textbf{(VARCHAR(255))}
+\end{itemize}
+
+\textbf{State}
+
+\begin{itemize}
+\item{State\_code} : codice dello stato \textbf{(VARCHAR(255))}
+\item{Country\_code} :codice della nazione \textbf{(VARCHAR(255))}
+\end{itemize}
+
+
+\textbf{Country}
+
+\begin{itemize}
+
+\item{Country\_code} : codice  della nazione \textbf{(VARCHAR(255))}
+\item{Country\_name} : nome della nazione \textbf{(VARCHAR(255))}
+
+\end{itemize}
+
+\subsection{Specifica delle relazioni}
+
+
+\textbf{Advertisement} : annuncio pubblicato dall'Host relativo all' appartamento (1:N)
+
+\begin{itemize}
+\item{Advertisement\_url} : url-hyperlink relativo all'annuncio \textbf{(INT)}
+\item{Daily\_price} : prezzo giornaliero dell'appartamento \textbf{(VARCHAR(255))}
+\item{Weekly\_price } : prezzo settimanale dell''appartamento \textbf{(VARCHAR(255))}
+\item{Monthly\_price } : prezzo mensile della casa \textbf{(VARCHAR(255))}
+\item{Minimum\_nights } : numero minimo di notti in permanenza \textbf{(INT)}
+\item{Maximum\_nights } : numero massimo di notti in permanenza \textbf{(INT)}
+\item{Security\_deposit } : deposito cauzionale numero minimo di notti in permanenza \textbf{(FLOAT)}
+\item{Cleaning\_fee } : costi di pulizia \textbf{(FLOAT)}
+
+\end{itemize}
+
+\textbf{HostVerifications} : verifica dell' identità dell Host
+
+\begin{itemize}
+
+\item{ID\_host} : identificativo dell host \textbf{(INT)}
+\item{ID\_verification} : identificativo della verifica ricevuta da parte del sito \textbf{(SERIAL)}
+
+\end{itemize}
+
+
+\textbf{userImage} : ogni utente possiede un immagine del profilo (1:1)
+
+\textbf{userReview} : ogni utente inserisce una o piu recensioni (1:N)
+
+\textbf{apartmentImage} : ogni Apartment possiede un immagine del profilo (1:1)
+
+\textbf{apartmentReview} : ogni Apartment possiede una o piu recensioni (1:N)
+
+\textbf{apartmentLocation} : ogni Apartment possiede una location (1:1)
+
+\textbf{locationState} : ogni location appartiente a uno Stato (!:1)
+
+\textbf{locationCountry} : ogni Country appartiene a uno Stato  (1:1)
+
+\textbf{apartmentAmenities} : ogni Apartment possiede una o piu amenities (N:M)
+
+
+\newpage
+\subsection{Aggiunta dei vincoli}
+
+\textbf{Host}: id\_host viene identificato come chiave primaria
+id\_host referenzia la tabella User 
+
+\textbf{User}: id\_user viene identificato come chiave primaria
+id\_image referenzia la tabella Image
+
+\textbf{Verifications }: Id\_verifications viene identificato come chiave primaria
+
+\textbf{Host Verifications }: (ID\_host,ID\_verification)  vengono identificate come chiave primaria.
+ID\_host referenzia la tabella Host
+ID\_verification referenzia la tabella Verification
+
+\textbf{Apartment} : ID\_apartment viene identificata come chiave primaria
+ID\_location referenzia la tabella Location
+ID\_image referenzia la tabella Image
+ID\_host referenzia la tabella Host
+
+\textbf{Amenities} : ID\_amenity viene identificata come chiave primaria
+
+\textbf{apartmentAmenities } : (ID\_listing ,ID\_amenity) viene identificata come chiave primaria
+ID\_listing referenzia la tabella Listings
+ID\_amenity referenzia la tabella Amenities
+
+\textbf{Review} : ID\_review viene identificata come chiave primaria
+ID\_user referenzia la tabella User
+ID\_listings referenzia la tabella Listing
+
+\textbf{Image }: Id\_image viene identificata come chiave primaria
+
+\textbf{Location}: id\_location viene identificato come chiave primaria
+State\_code referenzia la tabella State
+
+\textbf{State}: State\_code viene identificato come chiave primaria
+Country\_code referenzia la tabella Country
+
+\textbf{Country}: Country\_code viene identificato come chiave primaria
+
+\newpage
+\subsection{Matrice di controllo}
+
+
+
+\begin{table}[!ht]
+    \centering
+    \begin{tabular}{|c|p{0.70cm}|p{0.70cm}|p{0.70cm}|p{0.70cm}|p{0.70cm}|p{0.70cm}|p{0.70cm}|p{0.70cm}|p{0.70cm}|p{0.70cm}|p{0.70cm}|p{0.70cm}|p{0.70cm}|}
+    \hline
+        OP & H & V & HV & Ap & Am & aAm & TV & R & U & I & L & S & C \\ \hline
+        1 & C & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ \\ \hline
+        2 & ~ & ~ & ~ & C & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ \\ \hline
+        3 & ~ & ~ & ~ & ~ & ~ & ~ & ~ & C & ~ & ~ & ~ & ~ & ~ \\ \hline
+        4 & ~ & ~ & ~ & ~ & U & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ \\ \hline
+        5 & ~ & ~ & ~ & U & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ \\ \hline
+        6 & ~ & ~ & ~ & U & U & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ \\ \hline
+        7 & ~ & ~ & ~ & U & ~ & ~ & ~ & ~ & ~ & ~ & U & ~ & ~ \\ \hline
+        8 & ~ & ~ & ~ & U & ~ & ~ & ~ & U & ~ & ~ & ~ & ~ & ~ \\ \hline
+        9 & ~ & ~ & ~ & U & U & ~ & ~ & ~ & ~ & ~ & U & ~ & ~ \\ \hline
+        10 & ~ & ~ & ~ & U & ~ & ~ & ~ & ~ & ~ & ~ & U & ~ & ~ \\ \hline
+        11 & ~ & ~ & ~ & U & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ \\ \hline
+        12 & U & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ \\ \hline
+        13 & ~ & ~ & ~ & ~ & U & U & ~ & ~ & ~ & ~ & ~ & ~ & ~ \\ \hline
+        14 & ~ & ~ & ~ & U & ~ & ~ & ~ & U & ~ & ~ & U & ~ & ~ \\ \hline
+        15 & U & ~ & ~ & U & ~ & ~ & ~ & U & ~ & ~ & ~ & ~ & ~ \\ \hline
+        16 & ~ & ~ & ~ & U & ~ & ~ & ~ & U & ~ & ~ & U & ~ & ~ \\ \hline
+        17 & ~ & ~ & ~ & U & ~ & ~ & ~ & U & ~ & ~ & ~ & ~ & ~ \\ \hline
+        18 & U & ~ & ~ & U & ~ & ~ & ~ & U & U & ~ & ~ & ~ & ~ \\ \hline
+        19 & ~ & ~ & ~ & ~ & ~ & ~ & ~ & U & ~ & ~ & ~ & ~ & ~ \\ \hline
+        20 & ~ & ~ & ~ & U & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ \\ \hline
+        21 & ~ & ~ & ~ & U & ~ & U & ~ & ~ & ~ & ~ & ~ & ~ & ~ \\ \hline
+        22 & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ & ~ \\ \hline
+        23 & ~ & ~ & ~ & U & ~ & ~ & ~ & ~ & U & ~ & U ~ & ~ & ~\\ \hline
+    \end{tabular}
+\end{table}
+
+\newpage
+\section{PROGETTAZIONE LOGICA}
+
+
+\subsection{Trasformazioni effettuate e traduzione in modello logico}
+
+Il modello logico scelto è quello relazionale,per questo segue una trasformazione dal modello concettuale in un formalismo piu vicino alle tecnologie DBMS:
+
+
+La trasformazione da schema concettuale a schema logico prevede anche la possibilità di trasformare le relazioni
+
+Seguono le trasformazioni fatte :
+
+\begin{itemize}
+
+
+\item{L' associazione userImage viene trasformato come un attributo Id\_Image nella tabella User}
+\item{L'associazione userReview  viene trasformata come un attributo Id\_User nella tabella Review}
+\item{L'associazione apartmentReview  viene trasformata  come un attributo Id\_apartment nella tabella Review}
+\item{L'associazione apartmentImage viene trasformata come un attributo Id\_Image nella tabella Apartment }
+\item{L'associazione advertisement  contenente gli attributi : [Advertisement\_url,Daily\_price,Weekly\_price,Montly\_price,
+Minimum\_nights,Maximum\_nights,Security\_deposit,Cleaning\_fee] sono stati aggiunti alla tabella Apartment   }
+\item{L'associazione hostVerifications  viene trasformata come una tabella contenti i riferimenti allle tabella Host e Verifications tramite
+gli Id\_Host e Id\_verifications}
+\item{L'associazione apartmentAmenities viene trasformata come una tabella contenente i riferimenti alla tabella Apartment e Amenities
+tramite gli Id\_apartement e Id\_amenity}
+\item{L'associazione apartmentLocation viene trasformata come l'attributo Id\_location della tabella Location}
+\item{L'associazione locationState viene trasformata come  l'attributo State\_Code nella tabella Location}
+\item{L'associazione stateCountry viene trasformata  come l'attributo Country\_code nella tabella Country}
+
+
+\end{itemize}
+
+
+\subsection{Schema Logico}
+
+\includegraphics{relational model.png}
+
+\newpage
+\section{NLP - Unsupervised clustering utilizzando tecniche di embedding}
+
+In questa sezione verranno utilizzate tecniche di IA e in particolare NLP per il processamento del testo, il testo relativo alle reviews verrà trasformato in embedding, segue la definizione.
+
+Il word embedding (tradotto letteralmente immersione di parole) anche conosciuto come rappresentazione distribuita delle parole permette di memorizzare le informazioni sia semantiche che sintattiche delle parole partendo da un corpus non annotato e costruendo uno spazio vettoriale in cui i vettori delle parole sono più vicini se le parole occorrono negli stessi contesti linguistici, cioè se sono riconosciute come semanticamente più simili (secondo l'ipotesi della semantica distribuzionale).
+
+Nel nostro esempio è stato utilizzato il seguente sentence transformers : \textbf{bert-base-nli-mean-tokens}  .Questo è un modello relativamente semplice che utilizza BERT come base e calcola la media dei vettori di embedding di tutti i token di una frase per ottenere una rappresentazione di lunghezza fissa
+
+Seguono le definizioni di clustering e dell'algoritmo Unsupervised scelto HDBSCAN:
+
+Il clustering è una tecnica di analisi dei dati e di apprendimento automatico non supervisionato che consiste nel raggruppare insiemi di dati simili o affini in gruppi distinti chiamati "cluster". L'obiettivo del clustering è trovare strutture nascoste nei dati in modo da poter organizzare gli elementi in gruppi omogenei o simili senza conoscere in anticipo le categorie di appartenenza.
+
+HDBSCAN, che sta per "Hierarchical Density-Based Spatial Clustering of Applications with Noise," è un algoritmo di clustering che si basa sulla densità dei dati. È un'estensione del più noto algoritmo di clustering DBSCAN (Density-Based Spatial Clustering of Applications with Noise).
+
+La principale caratteristica di HDBSCAN è la sua capacità di determinare automaticamente il numero ottimale di cluster nei dati, senza richiedere una specificazione preventiva del numero di cluster desiderato. L'algoritmo utilizza un'approccio gerarchico per costruire un dendrogramma basato sulla densità dei dati, quindi applica un criterio di stabilità per determinare i cluster significativi nel dendrogramma. In questo modo, HDBSCAN è in grado di identificare cluster di diverse dimensioni e densità nei dati, consentendo una migliore adattabilità a varie distribuzioni di dati.
+
+\subsection{Script Python e operazioni I/O}
+
+l' obiettivo di questo script è quello di trasformazioni, operazioni di I/O da DB PostgreSQL dalla tabella \textbf{TextVector}  e applicazione di un Clustering Unsupervised per individuare clusters naturali tra i commenti.
+
+Per l'applicazione vera e propria verra utilizzato Python come linguaggio e le seguenti librerie per la manipolazione dati:
+
+\begin{itemize}
+\item{psycopg2 : libreria utilizzata per la connessione al database }
+\item{nltk : libreria utilizzata principalmente per il pre-processing e manipolazione del testo }
+\item{sentence-transformers : utilzzata per la trasformazione del testo in embedding }
+\item{spacy :  una libreria Python open source e un framework di elaborazione del linguaggio naturale (NLP) }
+\item{UMAP : libreria relativa all 'implementazione dell' algoritmo di riduzione dimensionale }
+\item{HDBSCAN : libreria relativa all 'implementazione dell' algoritmo di clustering un-supervised }
+
+\end{itemize}
+
+\subsection{Passi dell algoritmo}
+
+I passi dell' algoritmo sono i seguenti :
+
+
+\begin{itemize}
+
+\item{Lettura del testo dalla tabella \textbf{Review} nel quale sono presenti i coommenti relativi alle recensioni}
+\item{Pre-processing del testo utilizzando \textbf{nltk} come libreria (rimozione caratteri speciali- stopwords}
+\item{Import e encoding del testo utilizzando la libreria \textbf{sentence-transformers} con conseguente salvataggio dell' embedding prodotto nella tabella \textbf{TextVector} }
+\item{ Lettura dei record inseriti dalla tabella \textbf{TextVector} e concatenati in un array di embedding}
+\item{L'array di embedding successivamente verrà dato in pasto  agli algoritmi UMAP + HDBSCAN attraverso il quale verrà applicato una Dimensionality Reduction e un Clustering Un-supervised}
+\item{Una volta generate le etichette numeriche da parte di HDBSCAN verranno generate delle etichette utilizzando \textbf{spacy} come libreria, prendendo in considerazione la posizione di verbi aggettivi e nomi}
+\item{Una volta generate le etichette verranno salvate insieme al commento in un file csv}
+
+\end{itemize}
+
+\subsection{Istruzioni di utilizzo,script utilizzati  e descrizione output finale}
+
+Gli script utilizzati per lo svolgimento sono i seguenti :
+ 
+
+\begin{itemize}
+\item{ \textbf{comments\_st\_clustering.py}} :  script predisposto allo svolgimento dei passi precedenti
+
+\item{ \textbf{extract\_labels.py}} : libreria utilizzate principalmente per l'estrazione di etichette utilizzando la libreria spacy 
+
+\end{itemize}
+
+Per il run del primo script viene lanciato il seguente comando da cmd : 
+
+\textbf{python comments\_st\_clustering.py --hmode hdbscan --min\_samp 10 --min\_clust 200 --n\_insert 10000 }
+
+I parametri significativi sono i seguenti :
+
+
+\begin{itemize}
+\item{ --hmode} : viene dichiarata la stringa "hdbscan" per eseguire direttamente la lettura dei record presenti a DB e applicare la combinazione UMAP+ HDBSCAN + LABEL\_GENERATION
+\item{--min\_samp} : è il numero minimo di campioni che devono essere presenti in un cluster per considerarlo valido. In altre parole, è il numero minimo di punti che devono essere raggruppati insieme per formare un cluster.
+\item{--min\_cluster\_size} :  specifica la dimensione minima che un cluster deve avere affinché sia considerato valido. È il numero minimo di punti che deve contenere un cluster per essere considerato un cluster "reale".
+\item{--n\_insert} :  specifica il numero di record da prelevare - embedizzare - inserire all' interno della tabella TextVector.
+
+\end{itemize}
+ 
+
+
+\end{document}
