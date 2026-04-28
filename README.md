@@ -43,7 +43,6 @@ PROGETTO DEFINITIVO _ DATI STRUTTURATI/
 Install dependencies:
 
 ```powershell
-cd "C:\Users\r.proscia\VS_Projects\PROGETTI ACCADEMICI\PROGETTO DEFINITIVO _ DATI STRUTTURATI"
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
